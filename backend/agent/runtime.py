@@ -97,7 +97,7 @@ async def trigger_agent(run_id: str, trigger_type: str, current_event: dict = No
                 tool_results_parts = []
 
                 if response.candidates and response.candidates[0].content:
-                    assistant_parts = response.candidates[0].content.parts
+                    assistant_parts = response.candidates[0].content.parts or []
                     # Add assistant message to history
                     messages.append(
                         types.Content(role="model", parts=assistant_parts)
@@ -129,10 +129,11 @@ async def trigger_agent(run_id: str, trigger_type: str, current_event: dict = No
                 if not has_tool_calls:
                     break
 
-                # Add tool results as user message
-                messages.append(
-                    types.Content(role="user", parts=tool_results_parts)
-                )
+                # Add tool results as user message (only if we have results)
+                if tool_results_parts:
+                    messages.append(
+                        types.Content(role="user", parts=tool_results_parts)
+                    )
             else:
                 # Hit max iterations — log warning
                 logger.warning(
