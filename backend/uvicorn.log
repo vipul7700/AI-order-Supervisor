@@ -1,0 +1,44 @@
+/home/vipul/.local/lib/python3.10/site-packages/pydantic/_internal/_fields.py:160: UserWarning: Field "model_config_data" has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+INFO:     Started server process [32115]
+INFO:     Waiting for application startup.
+2026-05-06 02:05:13,290 [ERROR] main: Database connection failed: [Errno 101] Network is unreachable
+2026-05-06 02:05:13,290 [INFO] main: 💡 Tip: Set USE_MOCK_DB=true to run with in-memory mock database
+ERROR:    Traceback (most recent call last):
+  File "/home/vipul/.local/lib/python3.10/site-packages/starlette/routing.py", line 732, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+  File "/usr/lib/python3.10/contextlib.py", line 199, in __aenter__
+    return await anext(self.gen)
+  File "/home/vipul/order-supervisor/backend/main.py", line 48, in lifespan
+    pool = await database.get_pool()
+  File "/home/vipul/order-supervisor/backend/database.py", line 17, in get_pool
+    _pool = await asyncpg.create_pool(
+  File "/home/vipul/.local/lib/python3.10/site-packages/asyncpg/pool.py", line 403, in _async__init__
+    await self._initialize()
+  File "/home/vipul/.local/lib/python3.10/site-packages/asyncpg/pool.py", line 430, in _initialize
+    await first_ch.connect()
+  File "/home/vipul/.local/lib/python3.10/site-packages/asyncpg/pool.py", line 128, in connect
+    self._con = await self._pool._get_new_connection()
+  File "/home/vipul/.local/lib/python3.10/site-packages/asyncpg/pool.py", line 502, in _get_new_connection
+    con = await connection.connect(
+  File "/home/vipul/.local/lib/python3.10/site-packages/asyncpg/connection.py", line 2329, in connect
+    return await connect_utils._connect(
+  File "/home/vipul/.local/lib/python3.10/site-packages/asyncpg/connect_utils.py", line 1017, in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+  File "/home/vipul/.local/lib/python3.10/site-packages/asyncpg/connect_utils.py", line 991, in _connect
+    conn = await _connect_addr(
+  File "/home/vipul/.local/lib/python3.10/site-packages/asyncpg/connect_utils.py", line 828, in _connect_addr
+    return await __connect_addr(params, True, *args)
+  File "/home/vipul/.local/lib/python3.10/site-packages/asyncpg/connect_utils.py", line 873, in __connect_addr
+    tr, pr = await connector
+  File "/home/vipul/.local/lib/python3.10/site-packages/asyncpg/connect_utils.py", line 744, in _create_ssl_connection
+    tr, pr = await loop.create_connection(
+  File "uvloop/loop.pyx", line 2043, in create_connection
+  File "uvloop/loop.pyx", line 2019, in uvloop.loop.Loop.create_connection
+  File "uvloop/handles/tcp.pyx", line 182, in uvloop.loop.TCPTransport.connect
+  File "uvloop/handles/tcp.pyx", line 204, in uvloop.loop._TCPConnectRequest.connect
+OSError: [Errno 101] Network is unreachable
+
+ERROR:    Application startup failed. Exiting.
